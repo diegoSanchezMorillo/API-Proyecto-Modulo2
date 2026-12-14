@@ -15,6 +15,7 @@ import rutasAuth from "./rutas/auth.rutas";
 import rutasCategorias from "./rutas/categorias.rutas";
 import rutasConvocatorias from "./rutas/convocatorias.rutas";
 import rutasLocalidades from "./rutas/localidades.rutas";
+import rutasPublicaciones from "./rutas/publicaciones.rutas";
 
 // 1. Creamos la aplicación. "app" es el objeto al que se le añaden middlewares y rutas.
 const app = express();
@@ -55,6 +56,7 @@ app.use(`${PREFIJO_API}/auth`, rutasAuth);
 app.use(`${PREFIJO_API}/categorias`, rutasCategorias);
 app.use(`${PREFIJO_API}/convocatorias`, rutasConvocatorias);
 app.use(`${PREFIJO_API}/localidades`, rutasLocalidades);
+app.use(`${PREFIJO_API}/publicaciones`, rutasPublicaciones);
 
 // 5. Documentación Swagger: la página en /api/docs y la especificación en bruto en
 //    /api/docs.json (sirve, por ejemplo, para importarla en Postman).

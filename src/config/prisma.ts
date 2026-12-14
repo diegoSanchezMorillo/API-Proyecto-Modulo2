@@ -10,9 +10,7 @@ import { entorno } from "./entorno";
 import { PrismaClient } from "../generated/prisma/client";
 
 // 1. MySQL 8.4 pide un intercambio de claves en la primera conexión después de arrancar el
-//    contenedor, y el driver lo bloquea por defecto. Sin esta opción la API falla hasta que otra
-//    conexión "calienta" el servidor. Es seguro contra el MySQL de Docker en local; con una base
-//    de datos remota habría que usar SSL en su lugar.
+//    contenedor, y el driver lo bloquea por defecto.
 const url = new URL(entorno.urlBaseDatos);
 url.searchParams.set("allowPublicKeyRetrieval", "true");
 

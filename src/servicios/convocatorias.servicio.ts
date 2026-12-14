@@ -20,6 +20,7 @@ import {
 } from "../utilidades/estado-convocatoria";
 import { generarSlugUnico } from "../utilidades/generar-slug";
 import type { DatosToken } from "../utilidades/token";
+import { comprobarRelaciones } from "./relaciones.servicio";
 
 // Datos relacionados que acompañan a cada convocatoria. Del autor solo el nombre, nunca el
 // email ni la contraseña. "satisfies" comprueba que esto es un include válido de Prisma.
@@ -75,30 +76,6 @@ function comprobarFechas(fechaInicio: Date, fechaLimite: Date) {
       "FECHAS_INVALIDAS",
       "La fecha límite debe ser posterior a la de inicio",
     );
-  }
-}
-
-/**
- * Comprueba que la categoría y las localidades existen. Los parámetros son opcionales porque
- * al editar puede venir solo uno de los dos.
- * @throws ErrorApi 422 si alguno de los ids no existe.
- */
-async function comprobarRelaciones(categoriaId?: number, localidades?: number[]) {
-  if (categoriaId !== undefined) {
-    const categoria = await prisma.categoria.findUnique({ where: { id: categoriaId } });
-
-    if (!categoria) {
-      throw new ErrorApi(422, "CATEGORIA_NO_EXISTE", "La categoría indicada no existe");
-    }
-  }
-
-  if (localidades !== undefined) {
-    // Contamos cuántos de esos ids existen. Vienen sin repetidos, así que deben ser todos.
-    const encontradas = await prisma.localidad.count({ where: { id: { in: localidades } } });
-
-    if (encontradas !== localidades.length) {
-      throw new ErrorApi(422, "LOCALIDAD_NO_EXISTE", "Alguna de las localidades no existe");
-    }
   }
 }
 
