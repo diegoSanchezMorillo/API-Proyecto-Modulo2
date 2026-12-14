@@ -34,3 +34,6 @@ export const TAMANO_MAXIMO_IMAGEN = 2 * 1024 * 1024;
 
 // Antispam: comentarios que puede escribir un usuario en una hora.
 export const MAX_COMENTARIOS_POR_HORA = 5;
+
+// Origen del frontend si no se indica ORIGEN_FRONTEND en el .env.
+export const ORIGEN_FRONTEND_POR_DEFECTO = "http://localhost:3001";

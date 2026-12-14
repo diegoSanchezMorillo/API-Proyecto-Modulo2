@@ -6,6 +6,8 @@
 
 import dotenv from "dotenv";
 
+import { ORIGEN_FRONTEND_POR_DEFECTO } from "./constantes";
+
 // 1. Cargamos el .env en process.env. quiet evita el mensaje que dotenv imprime al cargar.
 dotenv.config({ quiet: true });
 
@@ -37,4 +39,6 @@ export const entorno = {
   puerto,
   urlBaseDatos: leerVariable("DATABASE_URL"),
   secretoJwt: leerVariable("JWT_SECRET"),
+  // Opcional: único origen desde el que un navegador puede usar la API.
+  origenFrontend: process.env.ORIGEN_FRONTEND || ORIGEN_FRONTEND_POR_DEFECTO,
 };
