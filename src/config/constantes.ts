@@ -22,3 +22,6 @@ export const LIMITE_POR_DEFECTO = 10;
 
 /** Máximo de elementos por página. Evita que alguien pida una tabla entera de golpe. */
 export const LIMITE_MAXIMO = 100;
+
+/** Días que abarca "próximas a cerrar" en GET /convocatorias/proximas-a-cerrar. */
+export const DIAS_PROXIMAS_A_CERRAR = 7;

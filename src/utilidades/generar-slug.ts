@@ -25,3 +25,26 @@ export function generarSlug(texto: string): string {
       .replace(/^-+|-+$/g, "")
   );
 }
+
+/**
+ * Genera un slug que no esté en uso, añadiendo -2, -3… si hace falta.
+ * @param texto Título del que sale el slug.
+ * @param existe Función que dice si un slug ya está cogido. Cada recurso pasa la suya, porque
+ *   cada uno busca en su tabla.
+ * @returns El primer slug libre.
+ */
+export async function generarSlugUnico(
+  texto: string,
+  existe: (slug: string) => Promise<boolean>,
+): Promise<string> {
+  const base = generarSlug(texto);
+  let slug = base;
+  let numero = 2;
+
+  while (await existe(slug)) {
+    slug = `${base}-${numero}`;
+    numero++;
+  }
+
+  return slug;
+}
