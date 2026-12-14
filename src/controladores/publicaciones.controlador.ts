@@ -11,6 +11,7 @@ import type { FiltrosGestion, FiltrosPublicaciones } from "../esquemas/publicaci
 import {
   actualizarPublicacion,
   borrarPublicacion,
+  cambiarImagen,
   crearPublicacion,
   listarGestion,
   listarPublicaciones,
@@ -18,6 +19,7 @@ import {
   obtenerGestion,
   obtenerPublicacion,
 } from "../servicios/publicaciones.servicio";
+import type { ImagenSubida } from "../utilidades/imagenes";
 import type { DatosToken } from "../utilidades/token";
 
 /** GET /publicaciones: solo lo publicado. Ruta pública. */
@@ -104,4 +106,15 @@ export async function borrar(_req: Request, res: Response) {
   await borrarPublicacion(id);
 
   res.status(204).send();
+}
+
+/** PUT /publicaciones/:id/imagen: sube o cambia la imagen. EDITOR (las suyas) y ADMIN. */
+export async function subir(_req: Request, res: Response) {
+  const { id }: DatosId = res.locals.params;
+  const imagen: ImagenSubida = res.locals.imagen;
+  const usuario: DatosToken = res.locals.usuario;
+
+  const publicacion = await cambiarImagen(id, imagen, usuario);
+
+  res.status(200).json({ datos: publicacion, mensaje: "Imagen guardada" });
 }

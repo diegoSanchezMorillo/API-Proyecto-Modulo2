@@ -25,3 +25,9 @@ export const LIMITE_MAXIMO = 100;
 
 /** Días que abarca "próximas a cerrar" en GET /convocatorias/proximas-a-cerrar. */
 export const DIAS_PROXIMAS_A_CERRAR = 7;
+
+// Carpeta donde se guardan las imágenes subidas. Está fuera de Git.
+export const CARPETA_SUBIDAS = "uploads";
+
+// Tamaño máximo de una imagen: 2 MB, en bytes.
+export const TAMANO_MAXIMO_IMAGEN = 2 * 1024 * 1024;

@@ -1,7 +1,7 @@
 /**
  * publicaciones.ts
  * Tres publicaciones de ejemplo, una por estado: publicada, programada y borrador.
- * Las imágenes son solo la ruta; los ficheros de ejemplo se añadirán en el paso de multer.
+ * Las imágenes están en la carpeta imagenes/ y las copia copiar-imagenes.ts.
  */
 
 import { prisma } from "../../src/config/prisma";
@@ -33,7 +33,7 @@ export async function crearPublicaciones(
         "El Ayuntamiento de Pedrera ha abierto un aula con seis ordenadores y conexión a " +
         "internet gratuita. Está abierta de lunes a viernes de 9:00 a 14:00 y hay una persona " +
         "que ayuda a crear un correo, hacer una videollamada o pedir una cita.",
-      imagen: "publicaciones/ejemplo-1.jpg",
+      imagen: "publicaciones/ejemplo-1.png",
       estado: "PUBLICADA",
       fechaPublicacion: diasDesdeHoy(-5),
       autorId,
@@ -67,7 +67,7 @@ export async function crearPublicaciones(
         "Ayuntamiento de Estepa. Se explicará cómo abrir una tienda online sencilla, cómo usar " +
         "las redes sociales para dar a conocer el negocio y qué ayudas hay para hacerlo. " +
         "Pueden ir también los comercios de Casariche y no hace falta inscribirse.",
-      imagen: "publicaciones/ejemplo-2.jpg",
+      imagen: "publicaciones/ejemplo-2.png",
       estado: "PROGRAMADA",
       fechaPublicacion: diasDesdeHoy(3),
       autorId,

@@ -8,6 +8,7 @@
 
 import { prisma } from "../../src/config/prisma";
 import { borrarDatos } from "./borrar-datos";
+import { copiarImagenes } from "./copiar-imagenes";
 import { crearCategorias } from "./categorias";
 import { crearComentarios } from "./comentarios";
 import { crearConvocatorias } from "./convocatorias";
@@ -30,6 +31,9 @@ async function sembrar() {
     const { publicada } = await crearPublicaciones(editorId, categorias, localidades);
     const { abierta } = await crearConvocatorias(editorId, categorias, localidades);
     await crearComentarios(usuarios.vecino.id, editorId, publicada.id, abierta.id);
+
+    // 4. Los ficheros de las imágenes a las que apuntan las publicaciones.
+    await copiarImagenes();
 
     console.log("Semilla terminada");
   } catch (error) {

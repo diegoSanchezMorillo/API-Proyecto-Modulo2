@@ -14,6 +14,7 @@ import {
   detalleDeGestion,
   listar,
   listarDeGestion,
+  subir,
   versiones,
 } from "../controladores/publicaciones.controlador";
 import { esquemaId, esquemaPaginacion } from "../esquemas/comunes.esquema";
@@ -25,6 +26,7 @@ import {
 } from "../esquemas/publicaciones.esquema";
 import { autenticar } from "../middlewares/autenticar";
 import { autorizar } from "../middlewares/autorizar";
+import { subirImagen } from "../middlewares/subir-imagen";
 import { validar } from "../middlewares/validar";
 
 const router = Router();
@@ -380,5 +382,62 @@ router.get(
  *         $ref: '#/components/responses/ErrorValidacion'
  */
 router.delete("/:id", autenticar, autorizar("ADMIN"), validar(esquemaId, "params"), borrar);
+
+/**
+ * @openapi
+ * /publicaciones/{id}/imagen:
+ *   put:
+ *     summary: Subir o cambiar la imagen (EDITOR las suyas, ADMIN cualquiera)
+ *     description: >
+ *       JPG, PNG o WEBP de 2 MB como máximo. La imagen se ve después en /uploads/ seguido
+ *       del campo imagen de la respuesta.
+ *     tags: [Publicaciones]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/Id'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required: [imagen]
+ *             properties:
+ *               imagen:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       200:
+ *         description: Imagen guardada
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 datos:
+ *                   $ref: '#/components/schemas/Publicacion'
+ *                 mensaje:
+ *                   type: string
+ *                   example: Imagen guardada
+ *       400:
+ *         description: El formulario no se puede leer
+ *       401:
+ *         $ref: '#/components/responses/NoAutenticado'
+ *       403:
+ *         $ref: '#/components/responses/SinPermiso'
+ *       404:
+ *         $ref: '#/components/responses/NoEncontrado'
+ *       422:
+ *         description: Falta la imagen, pesa demasiado o el formato no vale
+ */
+router.put(
+  "/:id/imagen",
+  autenticar,
+  autorizar("EDITOR", "ADMIN"),
+  validar(esquemaId, "params"),
+  subirImagen,
+  subir,
+);
 
 export default router;

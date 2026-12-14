@@ -7,7 +7,7 @@
 import express from "express";
 import swaggerUi from "swagger-ui-express";
 
-import { PREFIJO_API, RUTA_DOCUMENTACION } from "./config/constantes";
+import { CARPETA_SUBIDAS, PREFIJO_API, RUTA_DOCUMENTACION } from "./config/constantes";
 import { especificacion } from "./config/swagger";
 import { manejadorErrores } from "./middlewares/manejador-errores";
 import { rutaNoEncontrada } from "./middlewares/ruta-no-encontrada";
@@ -57,6 +57,9 @@ app.use(`${PREFIJO_API}/categorias`, rutasCategorias);
 app.use(`${PREFIJO_API}/convocatorias`, rutasConvocatorias);
 app.use(`${PREFIJO_API}/localidades`, rutasLocalidades);
 app.use(`${PREFIJO_API}/publicaciones`, rutasPublicaciones);
+
+// Las imágenes subidas, sin /api/v1: son ficheros, no recursos de la API.
+app.use(`/${CARPETA_SUBIDAS}`, express.static(CARPETA_SUBIDAS));
 
 // 5. Documentación Swagger: la página en /api/docs y la especificación en bruto en
 //    /api/docs.json (sirve, por ejemplo, para importarla en Postman).

@@ -16,6 +16,7 @@ import type { EstadoPublicacion, Prisma } from "../generated/prisma/client";
 import { ErrorApi } from "../utilidades/error-api";
 import { calcularEstadoPublicacion } from "../utilidades/estado-publicacion";
 import { generarSlugUnico } from "../utilidades/generar-slug";
+import { borrarImagen, guardarImagen, type ImagenSubida } from "../utilidades/imagenes";
 import type { DatosToken } from "../utilidades/token";
 import { comprobarRelaciones } from "./relaciones.servicio";
 
@@ -226,6 +227,24 @@ function calcularCambioEstado(
 }
 
 /**
+ * Busca una publicación que el usuario pueda modificar.
+ * @throws ErrorApi 404 si no existe y 403 si un EDITOR pide una que no es suya.
+ */
+async function buscarEditable(id: number, usuario: DatosToken) {
+  const publicacion = await prisma.publicacion.findUnique({ where: { id } });
+
+  if (!publicacion) {
+    throw new ErrorApi(404, "NO_ENCONTRADO", "La publicación no existe");
+  }
+
+  if (usuario.rol !== "ADMIN" && publicacion.autorId !== usuario.id) {
+    throw new ErrorApi(403, "SIN_PERMISO", "Solo puedes editar tus publicaciones");
+  }
+
+  return publicacion;
+}
+
+/**
  * Edita una publicación y guarda la versión anterior si cambia el texto.
  * @throws ErrorApi 404 si no existe, 403 si no es suya, 409 si se publica sin imagen y 422
  * si la fecha o los ids no son válidos.
@@ -236,15 +255,7 @@ export async function actualizarPublicacion(
   usuario: DatosToken,
 ) {
   // 1. Existe y la puede tocar.
-  const actual = await prisma.publicacion.findUnique({ where: { id } });
-
-  if (!actual) {
-    throw new ErrorApi(404, "NO_ENCONTRADO", "La publicación no existe");
-  }
-
-  if (usuario.rol !== "ADMIN" && actual.autorId !== usuario.id) {
-    throw new ErrorApi(403, "SIN_PERMISO", "Solo puedes editar tus publicaciones");
-  }
+  const actual = await buscarEditable(id, usuario);
 
   // 2. Reglas de ids, fecha e imagen.
   await comprobarRelaciones(datos.categoriaId, datos.localidades);
@@ -330,4 +341,32 @@ export async function borrarPublicacion(id: number) {
   }
 
   await prisma.publicacion.delete({ where: { id } });
+
+  if (publicacion.imagen) {
+    await borrarImagen(publicacion.imagen);
+  }
+}
+
+/**
+ * Pone o cambia la imagen de una publicación.
+ * @throws ErrorApi 404 si no existe y 403 si un EDITOR pide una que no es suya.
+ */
+export async function cambiarImagen(id: number, imagen: ImagenSubida, usuario: DatosToken) {
+  // 1. Permisos antes de escribir nada en el disco.
+  const actual = await buscarEditable(id, usuario);
+
+  // 2. Primero se guarda la nueva y se apunta en la base de datos.
+  const ruta = await guardarImagen(imagen.contenido, "publicaciones", imagen.extension);
+  const publicacion = await prisma.publicacion.update({
+    where: { id },
+    data: { imagen: ruta },
+    include: incluirRelaciones,
+  });
+
+  // 3. La anterior se borra al final: si algo falla antes, no se pierde.
+  if (actual.imagen) {
+    await borrarImagen(actual.imagen);
+  }
+
+  return prepararRespuesta(publicacion);
 }
