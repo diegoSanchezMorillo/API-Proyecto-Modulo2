@@ -11,7 +11,7 @@ Swagger.
 
 ## Requisitos
 
-- Node.js 22.12 o superior
+- Node.js 22.13 o superior
 - Git
 - MySQL 8: con Docker (recomendado) o instalado en el equipo
 
