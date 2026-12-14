@@ -31,3 +31,6 @@ export const CARPETA_SUBIDAS = "uploads";
 
 // Tamaño máximo de una imagen: 2 MB, en bytes.
 export const TAMANO_MAXIMO_IMAGEN = 2 * 1024 * 1024;
+
+// Antispam: comentarios que puede escribir un usuario en una hora.
+export const MAX_COMENTARIOS_POR_HORA = 5;

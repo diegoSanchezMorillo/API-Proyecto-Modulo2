@@ -13,6 +13,7 @@ import { manejadorErrores } from "./middlewares/manejador-errores";
 import { rutaNoEncontrada } from "./middlewares/ruta-no-encontrada";
 import rutasAuth from "./rutas/auth.rutas";
 import rutasCategorias from "./rutas/categorias.rutas";
+import rutasComentarios from "./rutas/comentarios.rutas";
 import rutasConvocatorias from "./rutas/convocatorias.rutas";
 import rutasLocalidades from "./rutas/localidades.rutas";
 import rutasPublicaciones from "./rutas/publicaciones.rutas";
@@ -54,6 +55,7 @@ app.get(`${PREFIJO_API}/salud`, (_req, res) => {
 // 4. Rutas de la API. Van antes del 404, porque Express las evalúa en el orden en que se registran.
 app.use(`${PREFIJO_API}/auth`, rutasAuth);
 app.use(`${PREFIJO_API}/categorias`, rutasCategorias);
+app.use(`${PREFIJO_API}/comentarios`, rutasComentarios);
 app.use(`${PREFIJO_API}/convocatorias`, rutasConvocatorias);
 app.use(`${PREFIJO_API}/localidades`, rutasLocalidades);
 app.use(`${PREFIJO_API}/publicaciones`, rutasPublicaciones);
